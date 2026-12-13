@@ -8,7 +8,7 @@
   h2 { font-size: 19pt; }
   h3 { font-size: 13pt; }
   .grid, .split, .hero-grid { display: block; }
-  .card { margin-bottom: 1rem; padding: 1rem; }
+  .card { margin-bottom: 1rem; padding: 1rem; box-shadow: none; transform: none; }
   .card, .timeline li { break-inside: avoid; }
   h2, h3 { break-after: avoid; }
   a { color: #000; }

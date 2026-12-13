@@ -12,7 +12,15 @@ PERSON = {
     "@id": "#luca-gatt",
     "name": "Luca Gatt",
     "jobTitle": "Software Developer",
-    "description": "Maltese Software Developer and MSc Information Systems student.",
+    "description": "Software Developer at MITA in Malta and MSc Information Systems student at the University of Malta.",
+    "worksFor": {"@type": "Organization", "name": "MITA (Malta Information Technology Agency)"},
+    "alumniOf": {"@type": "CollegeOrUniversity", "name": "University of Malta"},
+    "hasCredential": {
+        "@type": "EducationalOccupationalCredential",
+        "name": "Microsoft Certified: Azure Fundamentals",
+        "credentialCategory": "Certification",
+        "recognizedBy": {"@type": "Organization", "name": "Microsoft"},
+    },
     "sameAs": [
         "https://www.linkedin.com/in/luca-gatt/",
         "https://github.com/LucaGatt22",
@@ -107,16 +115,21 @@ def render_page(source, relative, header, footer, base, image):
     if base:
         person["@id"] = base + "#luca-gatt"
         person["url"] = base
+        person["image"] = base + "assets/images/luca-gatt-logo.png"
     schema = {
         "@context": "https://schema.org",
         "@type": "ProfilePage" if name in ("index.html", "about.html") else "WebPage",
         "name": title,
         "description": description,
         "inLanguage": "en-GB",
-        "mainEntity": person,
+        "author": person,
     }
+    if schema["@type"] == "ProfilePage":
+        schema["mainEntity"] = person
     if page_url:
         schema["url"] = page_url
+        schema["@id"] = page_url + "#webpage"
+        schema["isPartOf"] = {"@id": base + "#website"}
     if is_article:
         published = re.search(r'<time datetime="([^"]+)">', source)
         original = re.search(r'<a class="button original-link" href="([^"]+)"', source)
@@ -129,12 +142,24 @@ def render_page(source, relative, header, footer, base, image):
             "datePublished": published.group(1),
             "isBasedOn": html.unescape(original.group(1)),
         })
-        schema.pop("mainEntity")
         if page_url:
             schema["mainEntityOfPage"] = page_url
+            schema["image"] = base + image
     breadcrumb = breadcrumb_schema(source, page_url, base)
-    structured = {"@context": "https://schema.org", "@graph": [schema, breadcrumb]} if breadcrumb else schema
+    graph = [schema]
+    if name == "index.html" and base:
+        graph.append({
+            "@type": "WebSite",
+            "@id": base + "#website",
+            "url": base,
+            "name": "Luca Gatt",
+            "inLanguage": "en-GB",
+            "publisher": {"@id": person["@id"]},
+        })
     if breadcrumb:
+        graph.append(breadcrumb)
+    structured = {"@context": "https://schema.org", "@graph": graph} if len(graph) > 1 else schema
+    if len(graph) > 1:
         schema.pop("@context")
     esc = lambda value: html.escape(value, quote=True)
     head = [
@@ -146,7 +171,7 @@ def render_page(source, relative, header, footer, base, image):
         '<meta name="twitter:card" content="summary_large_image">',
         f'<meta name="twitter:title" content="{esc(title)}">',
         f'<meta name="twitter:description" content="{esc(description)}">',
-        f'<link rel="icon" href="{prefix}assets/icons/favicon.svg" type="image/svg+xml">',
+        f'<link rel="icon" href="{prefix}assets/icons/favicon.png" type="image/png" sizes="64x64">',
         f'<link rel="stylesheet" href="{prefix}assets/css/style.css">',
         f'<link rel="stylesheet" href="{prefix}assets/css/print.css" media="print">',
         f'<script src="{prefix}assets/js/main.js" defer></script>',
@@ -159,13 +184,15 @@ def render_page(source, relative, header, footer, base, image):
         head.extend([
             f'<meta property="og:url" content="{esc(page_url)}">',
             f'<meta property="og:image" content="{esc(base + image)}">',
-            '<meta property="og:image:alt" content="Luca Gatt — Connecting Technology, Data and Business">',
+            '<meta property="og:image:alt" content="Luca Gatt — Software Developer at MITA and MSc Information Systems student">',
             '<meta property="og:image:width" content="1200">',
             '<meta property="og:image:height" content="630">',
             f'<meta name="twitter:image" content="{esc(base + image)}">',
+            '<meta name="twitter:image:alt" content="Luca Gatt — Software Developer at MITA and MSc Information Systems student">',
         ])
         if name == "404.html":
             head.insert(0, f'<base href="{esc(base)}">')
+    head.append('<meta name="author" content="Luca Gatt">')
     head.append('<script type="application/ld+json">' + json.dumps(structured, ensure_ascii=False).replace("<", "\\u003c") + "</script>")
     source = source.replace("</head>", "  <!-- shared-head:start -->\n  " + "\n  ".join(head) + "\n  <!-- shared-head:end -->\n</head>")
     source = replace_block(source, "shared-header", '<a class="skip-link" href="#main">Skip to content</a>\n  ' + localise(header, prefix, active))

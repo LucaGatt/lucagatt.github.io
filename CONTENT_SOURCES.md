@@ -4,7 +4,29 @@ Reviewed on **12 December 2026 UTC** (13 December in the requester’s local tim
 
 ## Owner-supplied information
 
-The project brief identifies Luca as a Maltese Software Developer and MSc Information Systems student, and supplies the LinkedIn and WordPress URLs. Current status and Malta positioning are attributed to that brief. Employer, MSc institution, dates and dissertation details were not supplied and are not inferred.
+The project brief identifies Luca as a Maltese Software Developer and MSc Information Systems student, and supplies the LinkedIn and WordPress URLs. The owner confirmed on 13 December 2026 that the MSc Information Systems is at the University of Malta and supplied `https://lucagatt.github.io/` as the canonical production URL.
+
+The LinkedIn profile returned HTTP 999 on 13 December 2026. The owner subsequently supplied selected LinkedIn profile text directly in the conversation, explicitly identifying its source, and supplied personal branding images. That selected material supersedes conflicting older CV dates and titles as recorded below. No raw export has been added to the repository. The WordPress Software Development page was also retrieved again and continues to support the earlier academic and participation records. Remaining optional owner inputs are tracked only in `.github/TODO.md`.
+
+### Owner-supplied LinkedIn update — 13 December 2026
+
+Source: selected text copied by the owner from https://www.linkedin.com/in/luca-gatt/ and supplied for publication. The durations displayed by LinkedIn are not copied as fixed elapsed-time claims.
+
+| Area | Supported information used |
+| --- | --- |
+| Current employment | Software Developer, MITA (Malta Information Technology Agency), full-time, Malta, July 2025–present. API/platform enhancements, WordPress Hosting Platform calls and requests, feature guidelines and established documentation procedures. Technologies: Linux, C#, ASP.NET, Flutter, MySQL and Azure. |
+| Public Service | Information Technology Intern, Public Service of Malta, December 2022–June 2025. IT requests, workstation write-offs, user accounts/access, RFS Portal, Asset Management System, PC/printer setup, SharePoint content, WordPress/Elementor and Windows laptop reformatting. |
+| Earlier employment | Stellantis Insurance statistical support internship, July–October 2024, Python/pandas/NumPy reporting and data quality; KPMG Malta Intern, part-time, July–September 2022. Officiency and Malta National Aquarium records remain supported by the older CV rather than removed because absent from the selected copy. |
+| Degree | B.Sc. (Hons), Information Technology (Software Development), University of Malta, 2022–2025. |
+| Training | ICE Campus iGaming Foundations, 2026; no separate professional certification or completion date inferred. NCC Malta Security Operations Centre Advanced Course, February–November 2024, with a completion certificate named in the supplied text; cybersecurity, incident response, tools and law. Junior College matriculation, October 2020–May 2022, Accounting, Computing and Pure Mathematics. |
+| Certifications | Microsoft Certified: Azure Fundamentals, Microsoft. No issue/expiry date, credential ID or verification URL supplied. The older CV's ECDL record remains. |
+| Continued learning | Completed HP LIFE courses: Business Email, Unique Value Proposition, Growth Engine for Your Business, Presenting Data, Strategic Planning. LeetCode programming practice. Owner confirms completion of the OverTheWire Bandit levels, without a completion date or a level-count claim. |
+| Honours | Finalist in CodeSprint Malta, issued by CodeSprint Malta, August 2026. Winning team at the Promoting Sustainability in Maltese Agriculture and Marine Sectors Hackathon, JEF Malta, 28 February 2026: co-presented and proposed the Smart Greenhouse idea. Neither record replaces the separate 2021 fourth-place result. |
+| Final-year project | “Comparing Performance of Row and Columnar Data Structures for a ROLAP Database”, July 2024–June 2025, University of Malta. PostgreSQL and Citus Columnar on WSL2 Ubuntu LTS; query response time/disk reads; 1 GB and 10 GB datasets. The supplied conclusion suggests columnar placement is better for larger datasets; the portfolio limits this finding to the described experiments, without inventing timings or generalising universally. |
+| Data and mobile projects | Telco churn EDA/MLP, October 2024–January 2025. Blue Rewards, March–June 2024. Word Embeddings for Text Similarity, March–June 2024, using Word2Vec to suggest similar movies from a prompt or movie; Gensim/Python skills are identified with that project. |
+| Other project dates/status | PArL compiler, March–June 2024, explicitly unfinished; MLP in Python, November 2023–January 2024; Markshark UI prototype, October 2023–January 2024; restaurant web project, March–June 2023; Java Space Invaders, March–May 2023. Figma is associated with the UI prototype. phpMyAdmin is described on the portfolio as administration tooling, not a database engine. |
+
+MSc enrolment dates and the specific relationship/contributions of the virtual machine placement fork were not supplied in this LinkedIn copy. The MSc remains ongoing under the owner's separate confirmation; upstream attribution for the fork is unchanged.
 
 ## Professional sources
 
@@ -86,7 +108,7 @@ Source: https://lucagatt.wordpress.com/promotional-links/ — accessible, origin
 
 | Entry | Historical link | Verification / handling |
 | --- | --- | --- |
-| Koofr | https://k00.fr/vrfap8ib | Source link confirmed. https://koofr.eu/ independently retrieved and advertised a 10 GB free plan on review date. Referral benefit, eligibility and attribution remain unverified; no reward promised, disclosed link with a direct alternative. |
+| Koofr | https://k00.fr/vrfap8ib | Historical source link recorded. The portfolio now links only to https://koofr.eu/ without a referral or storage allowance claim; current referral terms have not been supplied. |
 | Nexo | https://nexo.com/ref/eaxf7c9car?src=web-link | Historical referral recorded only. No live incentive/eligibility verification. Financial link withheld from public HTML pending compliance review. Historical yield, security and loan marketing claims not reproduced. |
 | Voluntary donation | Original homepage used `http://revolut.me/lucaj4ht4`; HTTPS destination https://revolut.me/lucaj4ht4 | HTTPS returned a Revolut application shell. Recipient and payment details not verified; payment link withheld from public HTML pending owner confirmation. No charity/tax claim. |
 
@@ -94,7 +116,9 @@ No referral codes, discounts, sponsorships, digital products or commercial resul
 
 ## Visual assets
 
-The LG monogram and systems-oriented visual identity are original website artwork. The SVG source and locally rendered 1200 × 630 PNG social card are not project screenshots. No WordPress theme stock images, portrait, third-party project screenshots or dataset graphics are redistributed.
+The owner supplied a square personal “Luca Gatt / LG / Software Developer” logo and a wide “Luca Gatt / Software Developer” banner copied from their LinkedIn branding on 13 December 2026. The supplied logo is used as a locally resized 160 × 160 PNG for navigation and a 64 × 64 PNG favicon. The optional banner and logo are adapted into a local 1200 × 630 JPEG social preview with supported MITA/MSc text. These are personal branding, not LinkedIn's corporate logo, and are not project screenshots. Read-only attachment originals remain outside the repository.
+
+The earlier original monogram SVG and PNG social card remain as legacy assets; active metadata uses the new JPEG. No WordPress theme stock images, portrait, third-party project screenshots or dataset graphics are redistributed.
 
 ## Updating this register
 

@@ -19,3 +19,5 @@ Messages.csv
 Connections.csv
 Profile.csv
 *.wordpress.*.xml
+
+.vscode/

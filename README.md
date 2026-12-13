@@ -4,11 +4,11 @@ A complete static professional portfolio connecting software development, inform
 
 ## What is included
 
-- 26 static HTML pages: homepage; about; career/education; eight project entries with five case studies; research overview and attributed artefact page; achievements; collaboration; resources; contact; privacy/disclosures; custom 404; seven article overviews and an article archive.
-- Mobile-first layouts, navy/slate/teal visual identity, system fonts, native secondary navigation, light/dark/system themes and print styles.
+- 26 static HTML pages: homepage; about; career/education; ten project entries with five case studies; research overview and attributed artefact page; achievements; collaboration; resources; contact; privacy/disclosures; custom 404; seven article overviews and an article archive.
+- Mobile-first Swiss editorial typography, navy/slate/teal bento grids, local system fonts, native secondary navigation, light/dark/system themes and print styles.
 - Client-side project/article search and category filtering. All content and navigation work without JavaScript.
-- Unique titles/descriptions, social metadata, Person/ProfilePage/Article/BreadcrumbList structured data and domain-configurable canonical URLs.
-- Original local monogram/social artwork; no remote fonts, trackers, embeds or fabricated screenshots.
+- Unique titles/descriptions, social metadata, Person/WebSite/ProfilePage/Article/BreadcrumbList structured data and canonical URLs at `https://lucagatt.github.io/`.
+- Owner-supplied personal logo/favicon and a banner-based social preview, served locally; no remote fonts, trackers, embeds or fabricated screenshots.
 - Public-source provenance, missing-content checklist and guarded review-only export imports.
 - GitHub Pages compatibility and Cloudflare Pages security-header configuration.
 
@@ -17,7 +17,7 @@ A complete static professional portfolio connecting software development, inform
 ```text
 index.html                  Homepage and authoritative shared header/footer
 about.html                  Background and technical foundations
-experience.html             Historical professional and academic timeline
+experience.html             Professional experience and University of Malta study
 projects.html               Searchable project index
 projects/                   Five documented case studies
 research.html               Study, interests and publication context
@@ -25,25 +25,25 @@ research/                   Attributed research fork overview
 achievements.html           Competitions, training and credentials
 articles/                   Archive plus seven original-source overviews
 services.html               Potential collaboration, not a consultancy claim
-resources.html              Disclosed resources/referrals; financial links withheld
+resources.html              Direct educational and cloud-storage links
 contact.html                Public email, LinkedIn and GitHub links
 privacy.html
 disclosures.html
 404.html
 assets/css/                 Shared design tokens/components and print rules
 assets/js/main.js           Theme and in-page filtering enhancements
-assets/icons/               Original favicon
-assets/images/              Original SVG source and PNG social card
+assets/icons/               Personal-logo PNG favicon and legacy SVG
+assets/images/              Personal logo, JPEG social preview and legacy artwork
 site.config.json            Confirmed production URL and social image
 tools/                      Optional standard-library maintenance/import/check tools
 tests/                      Focused maintenance/privacy/path tests
 .github/copilot-instructions.md
+.github/TODO.md             Single owner-facing content checklist
 .nojekyll
 _headers                    Cloudflare static response headers
 robots.txt
 sitemap.xml
 CONTENT_SOURCES.md
-CONTENT_TODO.md
 CHANGELOG.md
 ```
 
@@ -61,30 +61,24 @@ python -m http.server 8000 --bind 127.0.0.1
 
 Open `http://127.0.0.1:8000/`. Stop with Ctrl+C. Python is an optional author/testing aid, not a website dependency. Never place private exports or raw CVs inside this folder before starting a preview server.
 
-## Publication gate: configure the domain
+## Production URL and metadata
 
-The production domain was not confirmed. **Do not publish with the empty production URL.** No guessed domain is inserted in search metadata.
-
-Edit `site.config.json`:
+The owner-supplied GitHub Pages address is configured in `site.config.json`:
 
 ```json
 {
-  "production_url": "https://your-confirmed-domain.example",
-  "social_image": "assets/images/social-card.png"
+  "production_url": "https://lucagatt.github.io/",
+  "social_image": "assets/images/social-card.jpg"
 }
 ```
 
-For a GitHub repository site use the actual URL including its path, e.g. `https://your-account.github.io/your-repository`. For a user site use its actual `https://your-account.github.io` address. These are examples, not asserted ownership.
-
-Then run:
+After metadata or shared navigation edits, the optional authoring command is:
 
 ```powershell
 python tools\sync_site.py
-python tools\validate_site.py
-python -m unittest discover -s tests
 ```
 
-Synchronisation writes complete static HTML, canonicals, absolute social URLs, structured-data IDs, robots sitemap location and `sitemap.xml`. Until confirmation the sitemap is a valid **empty** URL set; it is not a submission-ready sitemap. No browser-side fetch or configuration dependency is introduced.
+Synchronisation writes complete static HTML, canonicals, absolute social URLs, structured-data IDs, the robots sitemap location and `sitemap.xml`. The non-indexable 404 page is excluded from the sitemap. No browser-side fetch or configuration dependency is introduced.
 
 To migrate domains, change this one value, synchronise, commit and redeploy. Configure redirects at the old host separately. Preview deployments should not be indexed; apply provider-specific preview access/index controls without disabling the production site.
 
@@ -103,7 +97,7 @@ Repository-subpath links use relative paths. A configured `<base>` in the 404 pa
 
 GitHub Pages does **not** apply `_headers`; it does not provide arbitrary custom response-header configuration. Do not claim these headers are active there. A separate approved proxy/CDN would be needed for additional header control.
 
-## Deploy to Cloudflare Pages — preferred architecture
+## Alternative hosting: Cloudflare Pages
 
 1. Push the reviewed site to GitHub.
 2. In Cloudflare, create a **Pages** project connected to that repository.
@@ -117,7 +111,7 @@ Cloudflare may redirect `.html` requests to clean equivalents; existing links st
 
 `_headers` requests a restrictive CSP, no-referrer policy, nosniff, frame protection and disabled camera/microphone/location/payment capabilities. It permits only same-origin site assets and no script network connections. JSON-LD is inert structured data, not executable inline code. Header effectiveness and 404 status must be checked on the actual HTTPS deployment. Do not add HSTS preload or long-lived immutable caching without an explicit operational decision.
 
-Neither hosting route has been activated by this implementation.
+The current hosting target is GitHub Pages. Changing hosting providers requires owner approval and an updated privacy notice.
 
 ## Maintaining content
 
@@ -133,7 +127,7 @@ Edit shared tokens/components in `assets/css/style.css`, and print behaviour in 
 2. Add a card to `projects.html` with the appropriate `data-category`. Add a real category option if necessary.
 3. For a substantial project, copy a case-study HTML page, update title/description/body and breadcrumbs, and keep shared-block markers.
 4. Use verified objectives, implementation and outcomes. If a personal retrospective or metric is unavailable, do not invent it.
-5. Update featured homepage entries if appropriate, synchronise and validate. The synchroniser finds new HTML pages in the existing page directories.
+5. Update featured homepage entries if appropriate and synchronise. The synchroniser finds new HTML pages in the existing page directories.
 
 ### Add an article
 
@@ -166,7 +160,9 @@ WordPress WXR 1.2 import selects published posts/pages, ignores drafts/private s
 
 Imported data still needs human review for public visibility, ownership, private details, accuracy and third-party attribution. Output paths inside the website and overwriting existing drafts are rejected. Importing does not authorise publication.
 
-## Testing and limitations
+## Optional validation when requested
+
+Do not run tests, start servers, install dependencies, generate screenshots or perform additional validation unless requested. The existing offline checks are available when needed:
 
 ```powershell
 python tools\validate_site.py
@@ -184,7 +180,9 @@ Browser checks should cover:
 
 These checks are not a full screen-reader audit or WCAG 2.2 AA certification. Lighthouse’s four 95+ targets are **goals, not achieved scores**. Live host security, SEO submission, external-link longevity and financial terms need post-configuration checks.
 
-See `CONTENT_TODO.md` for missing LinkedIn/current employment/MSc/research details, credential verification, screenshots and withheld payment/financial promotions. Source claims are documented in `CONTENT_SOURCES.md`.
+See `.github/TODO.md` for the single owner-facing checklist of missing professional details and optional content inputs. Source claims are documented in `CONTENT_SOURCES.md`. Neither document is linked from the public HTML.
+
+The owner-supplied LinkedIn update of 13 December 2026 provides the current MITA role, earlier internship dates, 2025 degree completion, Azure Fundamentals certification, 2026 honours and project details. The final-year database research is summarised on `research.html`, and the project index also includes the Word2Vec movie-similarity work.
 
 ### Initial implementation results
 
