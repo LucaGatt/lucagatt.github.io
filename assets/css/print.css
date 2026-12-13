@@ -1,0 +1,18 @@
+@media print {
+  :root { color-scheme: light; --paper: #fff; --surface: #fff; --ink: #000; --muted: #333; --line: #aaa; --accent: #000; --accent-soft: #fff; }
+  body { background: white; color: black; font-size: 10pt; }
+  .site-header, .site-footer, .skip-link, .filters, .theme-toggle, .cta, .hero-panel { display: none !important; }
+  .container { width: 100%; }
+  .section, .hero, .page-intro { padding-block: 1rem; }
+  h1 { font-size: 28pt; }
+  h2 { font-size: 19pt; }
+  h3 { font-size: 13pt; }
+  .grid, .split, .hero-grid { display: block; }
+  .card { margin-bottom: 1rem; padding: 1rem; }
+  .card, .timeline li { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  a { color: #000; }
+  .prose a[href^="https://"]::after, .contact-list a[href^="https://"]::after { content: " (" attr(href) ")"; font-size: 8pt; overflow-wrap: anywhere; }
+  .button { background: white; color: black; border: 1px solid #aaa; }
+  .body-section { padding-bottom: 0; }
+}
